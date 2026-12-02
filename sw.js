@@ -1,5 +1,5 @@
 // Офлайн-кеш. Після зміни файлів на сайті збільш номер версії (v1 → v2).
-var CACHE = 'checklists-v1';
+var CACHE = 'checklists-v2';
 var FILES = [
   './',
   'index.html',
