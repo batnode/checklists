@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f8a4c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Чеклісти">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Чекліст пілота</title>
+<script type="application/json" id="data">
+{
+"id": "pilot-checklist",
+"rev": 1,
+"title": "Чекліст пілота",
+"phases": [
+{
+"title": "Перед початком роботи",
+"done": "Усе перевірено — можна працювати",
+"sections": [
+{
+"title": "Підготовка",
+"items": [
+{
+"t": "Ознайомитись з інструкцією перед початком роботи",
+"n": "https://app.v2.gather.town/app/letsgoteam-4d912136-4e39-4f0e-abc8-0d7f077b3864"
+}
+]
+},
+{
+"title": "Перевірка обладнання",
+"items": [
+{
+"t": "Пульт TX16 перепрошитий під керування Matrice"
+},
+{
+"t": "Ноутбук заряджений, на ньому є всі додатки з Google Диску"
+},
+{
+"t": "Планшет є в наявності для керування та координації в «Дельті»"
+},
+{
+"t": "Є резервний інтернет",
+"n": "Роздача з мобільного або Starlink"
+}
+]
+},
+{
+"title": "Зв’язок і NetBird",
+"items": [
+{
+"t": "Перевірити з’єднання з інтернетом"
+},
+{
+"t": "Перевірити резервне джерело зв’язку (Ethernet)"
+},
+{
+"t": "Відкрити NetBird на ноутбуці: видно 2 пристрої — ретранслятор і наземна станція",
+"n": "Обидва із зеленим статусом і показують затримку"
+}
+]
+},
+{
+"title": "Наземна станція (UDP controller)",
+"items": [
+{
+"t": "Запустити 3_UDP_controller-1.0-x64.exe"
+},
+{
+"t": "Adapter — wt0"
+},
+{
+"t": "Device IP збігається з IP raid-413-N-Rotation-Relay у NetBird",
+"n": "У NetBird скопіювати IP кнопкою «два квадратики»"
+},
+{
+"t": "Натиснути Apply — є відеопотік з наземної станції"
+},
+{
+"t": "Налаштувати магнітний азимут"
+},
+{
+"t": "Інші мережеві налаштування не змінювати",
+"n": "Інакше — повна або часткова втрата керування",
+"w": true
+},
+{
+"t": "Дротів вистачає для повороту на 360°+",
+"w": true
+}
+]
+},
+{
+"title": "BlastPilot",
+"items": [
+{
+"t": "Запустити BlastPilot і двічі клацнути потрібну станцію"
+},
+{
+"t": "«Інформація»: IP-адреса та тривалість підключення"
+},
+{
+"t": "«Інформація»: пульт керування підключений"
+},
+{
+"t": "«Інформація»: сервіси пілота та наземної станції в нормі"
+}
+]
+},
+{
+"title": "Пульт TX16 і відео",
+"items": [
+{
+"t": "На екрані TX16 модель MATRICE-4D",
+"n": "Якщо ні: MDL → модель → утримати Enter → Select Model"
+},
+{
+"t": "Усі тумблери TX16 по центру, канали CH у положенні 0",
+"n": "**Обов’язково до підключення пульта!**",
+"w": true
+},
+{
+"t": "Запустити Відеоплеєр — є відео з DJI RC Plus 2"
+},
+{
+"t": "Опустити тумблер SC — пішла зарядка пульта в наземній станції"
+}
+]
+}
+]
+},
+{
+"title": "Кінець роботи",
+"done": "Роботу завершено",
+"sections": [
+{
+"title": "Завершення роботи",
+"items": [
+{
+"t": "Наземна група вимкнула пульт у наземній станції",
+"n": "Якщо ні — вимкнути стіком T4 на TX16 (див. мануал)"
+},
+{
+"t": "Узгодити зі споттерами кінець роботи",
+"n": "Після цього вони деактивують Старшилд (Starlink)"
+},
+{
+"t": "Закрити Відеоплеєр і натиснути «Від’єднатися» в BlastPilot"
+},
+{
+"t": "У UDP controller натиснути Stop і закрити програму"
+},
+{
+"t": "Тумблери TX16 повернути в нейтраль і вимкнути пульт"
+},
+{
+"t": "Записати проблеми й зауваження за зміну, якщо були"
+}
+]
+},
+{
+"title": "Зарядка",
+"items": [
+{
+"t": "Поставити на зарядку ноутбук"
+},
+{
+"t": "Поставити на зарядку пульт TX16"
+},
+{
+"t": "Поставити на зарядку планшет і телефон для роздачі інтернету"
+}
+]
+}
+]
+}
+]
+}
+</script>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--text:#1b1f24;--muted:#6b7280;--line:#e3e6ea;--accent:#1f8a4c;--accent-bg:#e5f4eb;--warn:#b45309;--danger:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#111316;--card:#1b1e23;--text:#e8eaed;--muted:#9aa0a6;--line:#2b2f35;--accent:#34c472;--accent-bg:#16301f;--warn:#f0b35a;--danger:#ff6b5b}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font:16px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.home{display:inline-block;font-size:14px;color:var(--accent);text-decoration:none;margin-bottom:6px;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:20px;margin:0 0 2px;outline:none}
+.hint{font-size:13px;color:var(--muted);margin-bottom:8px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;line-height:1.2}
+.tab small{font-weight:500;font-size:12px;color:var(--muted)}
+.tab.act{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tab.full small{color:var(--accent)}
+.tab .tt{outline:none}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+main{padding:12px 16px 60px;max-width:720px;margin:0 auto}
+#done{display:none;background:var(--accent);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-weight:700;text-align:center}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.sh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.num{flex:0 0 24px;height:24px;border-radius:50%;background:var(--line);font-size:13px;display:flex;align-items:center;justify-content:center}
+section.full .num{background:var(--accent);color:#fff}
+section.full .st{color:var(--accent)}
+.st{outline:none;min-width:40px}
+.cnt{margin-left:auto;font-size:13px;color:var(--muted);font-weight:500;white-space:nowrap}
+.item{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .15s}
+.item:last-child{border-bottom:0}
+.box{flex:0 0 26px;height:26px;border:2px solid var(--muted);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .15s}
+.box svg{width:16px;height:16px;opacity:0;transition:opacity .15s}
+.item.on{background:var(--accent-bg)}
+.item.on .box{background:var(--accent);border-color:var(--accent)}
+.item.on .box svg{opacity:1}
+.item.on .t{text-decoration:line-through;color:var(--muted)}
+.body{flex:1;min-width:0}
+.t{outline:none;word-wrap:break-word}
+.n{font-size:13px;color:var(--muted);margin-top:3px;white-space:pre-wrap;outline:none;word-wrap:break-word}
+.n b{color:var(--text)}
+.n a{color:var(--accent);font-weight:600;text-decoration:none;word-break:break-all}
+.item.warn{box-shadow:inset 3px 0 0 var(--warn)}
+.item.warn .t::before{content:"⚠ ";color:var(--warn)}
+[contenteditable=true]{background:var(--bg);border-radius:6px;padding:2px 6px;cursor:text;user-select:text;-webkit-user-select:text}
+[contenteditable=true]:empty::before{content:attr(data-ph);color:var(--muted)}
+body.edit .item{cursor:default}
+.ctr{display:flex;flex-direction:column;gap:4px}
+.ctr-row{display:flex;gap:4px}
+button.ic{padding:4px 8px;font-size:13px;min-width:30px}
+button.ic.act{border-color:var(--warn);color:var(--warn)}
+button.del{color:var(--danger)}
+button.add{display:block;width:calc(100% - 28px);margin:10px 14px;border-style:dashed;color:var(--muted)}
+button.add.big{width:100%;margin:0}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="home" href="./">← Усі чеклісти</a>
+  <h1 id="title"></h1>
+  <div class="hint" id="hint"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="prog"></span><span id="pct"></span></div>
+  <div class="tools" id="tools"></div>
+</div></header>
+<main>
+  <div id="done"></div>
+  <div id="list"></div>
+</main>
+<footer>Працює без інтернету. Позначки й зміни зберігаються на цьому пристрої.</footer>
+<script>
+(function(){
+var TEMPLATE = '<!doctype html>\n' + document.documentElement.outerHTML;
+var DEF = JSON.parse(document.getElementById('data').textContent);
+var KEY = 'chk:' + DEF.id + ':' + DEF.rev;
+var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var doc, checks, tab = 0, editing = false;
+var list = document.getElementById('list');
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function uid(){ return Math.random().toString(36).slice(2, 10); }
+function ensureIds(){
+  doc.phases.forEach(function(p){ p.sections.forEach(function(s){ s.items.forEach(function(i){ if(!i.id) i.id = uid(); }); }); });
+}
+function load(){
+  doc = clone(DEF); checks = {};
+  try{
+    var s = localStorage.getItem(KEY);
+    if(s){ var p = JSON.parse(s); if(p && p.doc && p.doc.phases) doc = p.doc; if(p && p.checks) checks = p.checks; if(p && typeof p.tab === 'number') tab = p.tab; }
+  }catch(e){}
+  if(tab >= doc.phases.length) tab = 0;
+  ensureIds(); persist();
+}
+function persist(){ try{ localStorage.setItem(KEY, JSON.stringify({doc: doc, checks: checks, tab: tab})); }catch(e){} }
+
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text != null) e.textContent = text;
+  return e;
+}
+function linkify(parent, str){
+  str.split(/(https?:\/\/[^\s]+)/).forEach(function(p, j){
+    if(!p) return;
+    if(j % 2){
+      var label = p; try{ label = new URL(p).hostname; }catch(e){}
+      var a = el('a', '', 'Відкрити: ' + label + ' ↗');
+      a.href = p; a.target = '_blank'; a.rel = 'noopener';
+      a.addEventListener('click', function(ev){ ev.stopPropagation(); });
+      parent.append(a);
+    } else parent.append(document.createTextNode(p));
+  });
+}
+function rich(node, text){
+  node.textContent = '';
+  String(text || '').split(/\*\*(.+?)\*\*/).forEach(function(part, i){
+    if(!part) return;
+    if(i % 2){ var b = el('b'); linkify(b, part); node.append(b); }
+    else linkify(node, part);
+  });
+}
+function btn(label, fn, cls){
+  var b = el('button', cls || '', label);
+  b.type = 'button';
+  b.addEventListener('click', function(ev){ ev.stopPropagation(); fn(); });
+  return b;
+}
+function editable(node, ph, onChange){
+  node.contentEditable = 'true';
+  node.dataset.ph = ph;
+  node.addEventListener('input', function(){ onChange(node.innerText.replace(/\n+$/, '')); persist(); });
+  node.addEventListener('click', function(ev){ ev.stopPropagation(); });
+}
+function move(arr, i, d){
+  var j = i + d; if(j < 0 || j >= arr.length) return;
+  var t = arr[i]; arr[i] = arr[j]; arr[j] = t; persist(); render();
+}
+function phaseItems(p){
+  var out = [];
+  p.sections.forEach(function(s){ s.items.forEach(function(i){ out.push(i); }); });
+  return out;
+}
+
+function renderTabs(){
+  var box = document.getElementById('tabs'); box.innerHTML = '';
+  doc.phases.forEach(function(p, pi){
+    var b = el('div', 'tab' + (pi === tab ? ' act' : ''));
+    b.setAttribute('role', 'button');
+    var tt = el('span', 'tt', p.title);
+    var sm = el('small');
+    b.append(tt, sm);
+    b.addEventListener('click', function(){ if(tab !== pi){ tab = pi; persist(); render(); window.scrollTo(0, 0); } });
+    if(editing && pi === tab) editable(tt, 'Назва етапу', function(v){ p.title = v; });
+    box.append(b);
+  });
+}
+
+function renderTools(){
+  var t = document.getElementById('tools'); t.innerHTML = '';
+  document.getElementById('hint').textContent = editing
+    ? 'Редагування: торкнись тексту, щоб змінити. **текст** — жирний'
+    : 'Натисни на пункт, щоб відмітити';
+  if(editing){
+    t.append(
+      btn('✓ Готово', function(){ editing = false; render(); }, 'primary'),
+      btn('Відновити початковий', function(){
+        if(confirm('Повернути початковий список? Твої зміни буде втрачено.')){
+          doc = clone(DEF); checks = {}; tab = 0; ensureIds(); persist(); render();
+        }
+      }),
+      btn('Експорт у файл', share)
+    );
+  } else {
+    t.append(
+      btn('Скинути позначки', function(){
+        if(confirm('Зняти позначки на етапі «' + doc.phases[tab].title + '»?')){
+          phaseItems(doc.phases[tab]).forEach(function(i){ delete checks[i.id]; });
+          persist(); render();
+        }
+      }),
+      btn('✎ Редагувати', function(){ editing = true; render(); }),
+      btn('Поділитися посиланням', shareLink, 'primary')
+    );
+  }
+}
+
+function render(){
+  document.body.classList.toggle('edit', editing);
+  var title = document.getElementById('title');
+  title.textContent = doc.title;
+  title.contentEditable = editing ? 'true' : 'false';
+  title.oninput = editing ? function(){ doc.title = title.innerText.trim(); document.title = doc.title; persist(); } : null;
+  document.title = doc.title;
+  renderTabs();
+  renderTools();
+  list.innerHTML = '';
+  var phase = doc.phases[tab];
+
+  phase.sections.forEach(function(s, si){
+    var sec = el('section');
+    var sh = el('div', 'sh');
+    var st = el('span', 'st', s.title);
+    sh.append(el('span', 'num', String(si + 1)), st, el('span', 'cnt'));
+    if(editing){
+      editable(st, 'Назва розділу', function(v){ s.title = v; });
+      sh.append(
+        btn('↑', function(){ move(phase.sections, si, -1); }, 'ic'),
+        btn('↓', function(){ move(phase.sections, si, 1); }, 'ic'),
+        btn('✕', function(){
+          if(confirm('Видалити розділ «' + s.title + '» з усіма пунктами?')){
+            s.items.forEach(function(i){ delete checks[i.id]; });
+            phase.sections.splice(si, 1); persist(); render();
+          }
+        }, 'ic del')
+      );
+    }
+    sec.append(sh);
+
+    s.items.forEach(function(it, ii){
+      var row = el('div', 'item' + (checks[it.id] ? ' on' : '') + (it.w ? ' warn' : ''));
+      var box = el('div', 'box'); box.innerHTML = CHECK;
+      var body = el('div', 'body');
+      var t = el('div', 't');
+      var n = el('div', 'n');
+      if(editing){ t.textContent = it.t; n.textContent = it.n || ''; }
+      else { rich(t, it.t); rich(n, it.n); }
+      body.append(t);
+      if(it.n || editing) body.append(n);
+      row.append(box, body);
+
+      if(editing){
+        editable(t, 'Текст пункту', function(v){ it.t = v; });
+        editable(n, 'Примітка (необов’язково)', function(v){ it.n = v.trim() ? v : ''; });
+        var ctr = el('div', 'ctr');
+        var r1 = el('div', 'ctr-row'), r2 = el('div', 'ctr-row');
+        r1.append(
+          btn('↑', function(){ move(s.items, ii, -1); }, 'ic'),
+          btn('↓', function(){ move(s.items, ii, 1); }, 'ic')
+        );
+        r2.append(
+          btn('⚠', function(){ it.w = !it.w; persist(); render(); }, 'ic' + (it.w ? ' act' : '')),
+          btn('✕', function(){
+            if(confirm('Видалити пункт?')){ delete checks[it.id]; s.items.splice(ii, 1); persist(); render(); }
+          }, 'ic del')
+        );
+        ctr.append(r1, r2);
+        row.append(ctr);
+      } else {
+        row.addEventListener('click', function(){
+          if(checks[it.id]) delete checks[it.id]; else checks[it.id] = true;
+          row.classList.toggle('on', !!checks[it.id]);
+          try{ if(navigator.vibrate) navigator.vibrate(15); }catch(e){}
+          persist(); update();
+        });
+      }
+      sec.append(row);
+    });
+
+    if(editing){
+      sec.append(btn('+ Додати пункт', function(){
+        s.items.push({id: uid(), t: '', n: ''}); persist(); render();
+        var rows = list.querySelectorAll('section')[si].querySelectorAll('.item .t');
+        if(rows.length) rows[rows.length - 1].focus();
+      }, 'add'));
+    }
+    list.append(sec);
+  });
+
+  if(editing){
+    list.append(btn('+ Додати розділ', function(){
+      phase.sections.push({title: 'Новий розділ', items: []}); persist(); render();
+      window.scrollTo(0, document.body.scrollHeight);
+    }, 'add big'));
+  }
+  update();
+}
+
+function update(){
+  var tabs = document.querySelectorAll('#tabs .tab');
+  doc.phases.forEach(function(p, pi){
+    var items = phaseItems(p), d = 0;
+    items.forEach(function(i){ if(checks[i.id]) d++; });
+    if(tabs[pi]){
+      tabs[pi].querySelector('small').textContent = d + ' / ' + items.length;
+      tabs[pi].classList.toggle('full', items.length > 0 && d === items.length);
+    }
+  });
+  var phase = doc.phases[tab], total = 0, done = 0;
+  var secs = list.querySelectorAll('section');
+  phase.sections.forEach(function(s, si){
+    var d = 0;
+    s.items.forEach(function(i){ if(checks[i.id]) d++; });
+    total += s.items.length; done += d;
+    if(secs[si]){
+      secs[si].querySelector('.cnt').textContent = d + ' / ' + s.items.length;
+      secs[si].classList.toggle('full', s.items.length > 0 && d === s.items.length);
+    }
+  });
+  var pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('prog').textContent = 'Виконано ' + done + ' з ' + total;
+  document.getElementById('pct').textContent = pct + '%';
+  var banner = document.getElementById('done');
+  banner.textContent = '✓ ' + (phase.done || 'Усе перевірено');
+  banner.style.display = (!editing && total && done === total) ? 'block' : 'none';
+}
+
+function shareLink(){
+  var url = location.href.split('#')[0];
+  if(navigator.share){ navigator.share({title: doc.title, url: url}).catch(function(){}); return; }
+  try{ navigator.clipboard.writeText(url).then(function(){ alert('Посилання скопійовано:\n' + url); }, function(){ prompt('Скопіюй посилання:', url); }); }
+  catch(e){ prompt('Скопіюй посилання:', url); }
+}
+
+function share(){
+  var d = clone(doc); d.rev = Date.now();
+  d.phases.forEach(function(p){ p.sections.forEach(function(s){ s.items.forEach(function(i){ delete i.id; }); }); });
+  var json = JSON.stringify(d).replace(/</g, '\\u003c');
+  var html = TEMPLATE.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/, function(m, a, b){ return a + '\n' + json + '\n' + b; });
+  var name = (doc.title || 'checklist').replace(/[\\\/:*?"<>|]+/g, '').trim().replace(/\s+/g, '_') + '.html';
+  var blob = new Blob([html], {type: 'text/html'});
+  function download(){
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  try{
+    var f = new File([blob], name, {type: 'text/html'});
+    if(navigator.canShare && navigator.canShare({files: [f]})){
+      navigator.share({files: [f], title: doc.title}).catch(function(e){ if(!e || e.name !== 'AbortError') download(); });
+      return;
+    }
+  }catch(e){}
+  download();
+}
+
+load();
+render();
+if('serviceWorker' in navigator && location.protocol !== 'file:'){ try{ navigator.serviceWorker.register('sw.js'); }catch(e){} }
+})();
+</script>
+</body>
+</html>
